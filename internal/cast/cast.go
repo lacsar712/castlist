@@ -1,10 +1,12 @@
 package cast
 
-// Ints converts values to ints.
+// Ints converts values to ints; non-ints become 0.
 func Ints(vals []any) []int {
 	out := make([]int, len(vals))
 	for i, v := range vals {
-		out[i] = v.(int)
+		if n, ok := v.(int); ok {
+			out[i] = n
+		}
 	}
 	return out
 }
